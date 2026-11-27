@@ -1,7 +1,12 @@
+import "dotenv/config";
 import cors from "cors";
+
+// Temp url for origin: Remove for final url in env
+const TEMP_URL = "http://localhost:8080";
+
 const corsOptions = {
     origin: function (origin, callback) {
-        const allowedOrigins = ["http://localhost:8080"];
+        const allowedOrigins = [process.env.ORIGIN | TEMP_URL];
         if (!origin || allowedOrigins.includes(origin)) {
             callback(null, true);
         } else {
